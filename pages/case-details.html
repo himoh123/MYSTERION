@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MYSTERION | Case Details</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/case-details.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="../js/cases-data.js" defer></script>
+    <script src="../js/case-details.js" defer></script>
+</head>
+
+<body class="details-page">
+
+    <!-- HEADER -->
+    <header class="details-header">
+
+        <a href="../index.html" class="details-logo">
+            MYSTERION<span>.</span>
+        </a>
+
+        <nav class="details-nav">
+            <a href="../index.html">HOME</a>
+            <a href="cases.html" class="active">CASE ARCHIVE</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+
+        <a href="cases.html" class="back-link">
+            <span>←</span> BACK TO ARCHIVE
+        </a>
+
+    </header>
+
+
+    <main id="case-content">
+
+        <!-- HERO -->
+        <section class="case-hero" id="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-inner">
+
+                <div class="hero-top">
+                    <span id="hero-id">CASE NO. 001</span>
+                    <span class="classification">CONFIDENTIAL ARCHIVE</span>
+                </div>
+
+                <div class="hero-main">
+
+                    <p class="eyebrow">AN ARCHIVE OF UNSOLVED MYSTERIES</p>
+
+                    <h1>
+                        <span id="hero-title">THE ISDAL</span>
+                        <span id="hero-highlight">WOMAN</span>
+                    </h1>
+
+                    <p id="hero-description" class="hero-description"></p>
+
+                    <div class="hero-location">
+                        <span>LOCATION</span>
+                        <strong id="hero-location"></strong>
+                    </div>
+
+                </div>
+
+                <div class="hero-bottom">
+                    <span>MYSTERION INVESTIGATION UNIT</span>
+                    <span>EST. 2026</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CASE INFORMATION -->
+        <section class="case-meta">
+
+            <div class="meta-item">
+                <span>CASE NUMBER</span>
+                <strong id="case-number"></strong>
+            </div>
+
+            <div class="meta-item">
+                <span>YEAR</span>
+                <strong id="case-year"></strong>
+            </div>
+
+            <div class="meta-item">
+                <span>LOCATION</span>
+                <strong id="case-location"></strong>
+            </div>
+
+            <div class="meta-item">
+                <span>CASE STATUS</span>
+                <strong id="case-status"></strong>
+            </div>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+        <section class="content-section overview-section">
+
+            <div class="section-heading">
+                <span>01 / CASE OVERVIEW</span>
+                <h2 id="overview-title"></h2>
+            </div>
+
+            <div class="overview-layout">
+
+                <figure class="main-image">
+                    <img id="overview-image" src="" alt="">
+                    <figcaption id="overview-caption"></figcaption>
+                </figure>
+
+                <div class="overview-text">
+
+                    <div id="overview-paragraphs"></div>
+
+                    <blockquote id="investigator-note"></blockquote>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PORTRAIT -->
+        <section class="content-section portrait-section">
+
+            <div class="portrait-image">
+                <img id="portrait-image" src="" alt="">
+                <span id="portrait-reference"></span>
+            </div>
+
+            <div class="portrait-text">
+
+                <span class="section-number">02 / IDENTITY FILE</span>
+
+                <h2 id="portrait-title"></h2>
+
+                <p id="portrait-description"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIMELINE -->
+        <section class="content-section timeline-section">
+
+            <div class="section-heading">
+                <span>03 / CHRONOLOGICAL RECORD</span>
+                <h2>CASE TIMELINE</h2>
+            </div>
+
+            <div id="timeline" class="timeline-list"></div>
+
+        </section>
+
+
+        <!-- EVIDENCE -->
+        <section class="content-section evidence-section">
+
+            <div class="section-heading">
+                <span>04 / PHYSICAL AND DOCUMENTARY RECORDS</span>
+                <h2>THE EVIDENCE</h2>
+            </div>
+
+            <div id="evidence-grid" class="evidence-grid"></div>
+
+        </section>
+
+
+        <!-- QUESTIONS -->
+        <section class="content-section questions-section">
+
+            <div class="section-heading">
+                <span>05 / UNRESOLVED DETAILS</span>
+                <h2>QUESTIONS THAT REMAIN</h2>
+            </div>
+
+            <div id="questions-grid" class="questions-grid"></div>
+
+        </section>
+
+
+        <!-- FINAL NOTE -->
+        <section class="final-section">
+
+            <span id="final-reference">ARCHIVE RECORD</span>
+
+            <h2>
+                <span id="final-title"></span>
+                <span id="final-highlight"></span>
+            </h2>
+
+            <p id="final-description"></p>
+
+        </section>
+
+
+        <!-- FURTHER READING -->
+        <section class="reading-section">
+
+            <span>CONTINUE YOUR INVESTIGATION</span>
+
+            <a id="reading-link" href="#" target="_blank" rel="noopener noreferrer">
+                EXPLORE THE FULL INVESTIGATION ↗
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="details-footer">
+
+        <a href="../index.html" class="details-logo">
+            MYSTERION<span>.</span>
+        </a>
+
+        <p>EVERY CASE HAS A STORY. EVERY STORY HIDES A SECRET.</p>
+
+        <span>© 2026 MYSTERION ARCHIVE</span>
+
+    </footer>
+
+</body>
+</html>
