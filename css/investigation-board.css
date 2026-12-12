@@ -1,0 +1,1197 @@
+
+/* =========================================
+   MYSTERION
+   INVESTIGATION CONTROL ROOM
+   File: css/investigation-board.css
+========================================= */
+
+
+/* =========================================
+   01. DESIGN SYSTEM
+========================================= */
+
+:root {
+    --black: #090b0e;
+    --background: #0d1014;
+    --surface: #14191f;
+    --surface-2: #1b222a;
+    --surface-3: #222b35;
+
+    --red: #a83b42;
+    --red-light: #d05b61;
+    --red-dark: #67272c;
+
+    --gold: #b99a62;
+    --gold-light: #d5bd8e;
+
+    --white: #e8e9e9;
+    --text: #a5adb5;
+    --muted: #68737d;
+
+    --border: #29323b;
+    --border-light: #39434e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.investigation-page {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   02. HEADER
+========================================= */
+
+.board-header {
+    min-height: 76px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #090c10;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--gold);
+    text-decoration: none;
+
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.board-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.board-nav a {
+    color: #929ba4;
+    text-decoration: none;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    transition: color 0.25s ease;
+}
+
+.board-nav a:hover {
+    color: var(--gold-light);
+}
+
+.header-label {
+    padding: 9px 13px;
+
+    color: var(--red-light);
+    background: rgba(168, 59, 66, 0.09);
+
+    border: 1px solid rgba(168, 59, 66, 0.3);
+
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+
+/* =========================================
+   03. MAIN LAYOUT
+========================================= */
+
+.board-container {
+    width: 88%;
+    max-width: 1550px;
+
+    margin: auto;
+    padding: 65px 0 100px;
+}
+
+
+/* =========================================
+   04. PAGE INTRO
+========================================= */
+
+.board-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    padding-bottom: 35px;
+    margin-bottom: 30px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 14px;
+}
+
+.board-intro h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(34px, 4.5vw, 57px);
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.board-intro h1 span {
+    color: var(--red-light);
+}
+
+.intro-description {
+    max-width: 560px;
+    margin-top: 14px;
+
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.board-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    color: var(--text);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #7eaa83;
+    border-radius: 50%;
+
+    box-shadow: 0 0 9px rgba(126, 170, 131, 0.5);
+}
+
+
+/* =========================================
+   05. INVESTIGATION CONTROLS
+========================================= */
+
+.investigation-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+
+    padding: 22px 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+
+    margin-bottom: 22px;
+}
+
+.case-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.case-selection label,
+.form-group label {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.case-selection select {
+    width: 280px;
+    padding: 13px 15px;
+
+    color: var(--white);
+    background: var(--surface-2);
+
+    border: 1px solid var(--border-light);
+    outline: none;
+
+    font-size: 11px;
+    transition: 0.25s;
+}
+
+.case-selection select:focus {
+    border-color: var(--gold);
+}
+
+.case-selection option {
+    background: var(--surface-2);
+}
+
+.board-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 13px 19px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    border: 1px solid transparent;
+    transition: 0.25s ease;
+}
+
+.primary-btn {
+    background: var(--red);
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background: var(--red-light);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--gold-light);
+    border-color: #63543b;
+}
+
+.secondary-btn:hover {
+    background: rgba(185, 154, 98, 0.1);
+    border-color: var(--gold);
+}
+
+
+/* =========================================
+   06. STATISTICS
+========================================= */
+
+.board-information {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.info-item {
+    position: relative;
+
+    padding: 19px 22px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.info-item::before {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 2px;
+    background: var(--red);
+}
+
+.info-label {
+    color: var(--text);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.info-item strong {
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   07. WORKSPACE
+========================================= */
+
+.investigation-workspace {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.workspace-heading {
+    min-height: 100px;
+    padding: 23px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #11161b;
+    border-bottom: 1px solid var(--border);
+}
+
+.workspace-heading .eyebrow {
+    margin-bottom: 7px;
+}
+
+.workspace-heading h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.workspace-tools {
+    display: flex;
+    gap: 9px;
+}
+
+.workspace-tools button {
+    padding: 11px 14px;
+
+    background: var(--surface-2);
+    border: 1px solid var(--border-light);
+
+    color: var(--text);
+
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    transition: 0.25s;
+}
+
+.workspace-tools button:hover {
+    color: var(--gold-light);
+    border-color: var(--gold);
+}
+
+
+/* =========================================
+   08. INVESTIGATION CANVAS
+========================================= */
+
+.evidence-board {
+    position: relative;
+
+    min-height: 680px;
+    padding: 35px;
+
+    overflow: hidden;
+
+    background-color: #10151a;
+
+    background-image:
+        linear-gradient(
+            rgba(100, 117, 132, 0.055) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(100, 117, 132, 0.055) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+}
+
+/* Subtle center glow */
+
+.evidence-board::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(168, 59, 66, 0.055),
+            transparent 65%
+        );
+}
+
+
+/* =========================================
+   09. EMPTY STATE
+========================================= */
+
+.board-empty-state {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+
+    width: 90%;
+    max-width: 450px;
+
+    text-align: center;
+
+    transform: translate(-50%, -50%);
+}
+
+.empty-icon {
+    width: 68px;
+    height: 68px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 25px;
+
+    background: rgba(168, 59, 66, 0.08);
+    border: 1px solid rgba(168, 59, 66, 0.55);
+
+    color: var(--red-light);
+    font-size: 30px;
+
+    transform: rotate(45deg);
+}
+
+.empty-icon::first-letter {
+    transform: rotate(-45deg);
+}
+
+.board-empty-state h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.board-empty-state p {
+    margin: 14px 0 25px;
+
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.board-empty-state button {
+    padding: 13px 23px;
+
+    background: var(--red-dark);
+    border: 1px solid var(--red);
+
+    color: #fff;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    transition: 0.25s;
+}
+
+.board-empty-state button:hover {
+    background: var(--red);
+}
+
+
+/* =========================================
+   10. MODAL BACKGROUND
+========================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(3, 5, 8, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   11. MODAL WINDOW
+========================================= */
+
+.evidence-modal {
+    width: 100%;
+    max-width: 590px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 35px;
+
+    background: #171d24;
+    border: 1px solid var(--border-light);
+
+    box-shadow: 0 25px 90px rgba(0, 0, 0, 0.65);
+
+    animation: modalEnter 0.25s ease;
+}
+
+@keyframes modalEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding-bottom: 23px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header .eyebrow {
+    margin-bottom: 9px;
+}
+
+.modal-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.close-modal {
+    width: 36px;
+    height: 36px;
+
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+
+    color: var(--text);
+    font-size: 23px;
+
+    transition: 0.25s;
+}
+
+.close-modal:hover {
+    color: var(--red-light);
+    border-color: var(--red);
+}
+
+
+/* =========================================
+   12. FORMS
+========================================= */
+
+#evidence-form,
+#note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+
+    background: #0d1217;
+    border: 1px solid var(--border);
+
+    color: var(--white);
+    font-size: 11px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--red);
+    background: #11171d;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #66717b;
+}
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.form-group select option {
+    background: var(--surface-2);
+}
+
+
+/* =========================================
+   13. FILE UPLOAD
+========================================= */
+
+.form-group input[type="file"] {
+    padding: 12px;
+    cursor: pointer;
+
+    color: var(--text);
+    background: #0d1217;
+    border: 1px dashed var(--border-light);
+}
+
+.form-group input[type="file"]::file-selector-button {
+    padding: 10px 14px;
+    margin-right: 12px;
+
+    background: var(--surface-3);
+    border: 1px solid var(--border-light);
+
+    color: var(--gold-light);
+    font-size: 10px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   14. IMAGE PREVIEW
+========================================= */
+
+.image-preview {
+    min-height: 160px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #0c1116;
+    border: 1px dashed #39434e;
+
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    overflow: hidden;
+}
+
+.image-preview img {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   15. MODAL BUTTONS
+========================================= */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding-top: 10px;
+}
+
+
+/* =========================================
+   16. SCROLLBAR
+========================================= */
+
+.evidence-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.evidence-modal::-webkit-scrollbar-track {
+    background: #0d1217;
+}
+
+.evidence-modal::-webkit-scrollbar-thumb {
+    background: #46515c;
+}
+
+.evidence-modal::-webkit-scrollbar-thumb:hover {
+    background: var(--red);
+}
+
+
+/* =========================================
+   17. RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .board-header {
+        padding: 0 5%;
+    }
+
+    .board-container {
+        width: 92%;
+    }
+
+    .board-nav {
+        gap: 17px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .board-header {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .board-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .board-container {
+        padding: 45px 0 70px;
+    }
+
+    .board-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .board-intro h1 {
+        font-size: 34px;
+    }
+
+    .investigation-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .case-selection select {
+        width: 100%;
+    }
+
+    .board-actions button {
+        flex: 1;
+    }
+
+    .workspace-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .workspace-tools {
+        flex-wrap: wrap;
+    }
+
+    .evidence-board {
+        min-height: 550px;
+        padding: 20px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .board-intro h1 {
+        font-size: 29px;
+    }
+
+    .board-actions {
+        flex-direction: column;
+    }
+
+    .board-information {
+        gap: 8px;
+    }
+
+    .info-item {
+        padding: 15px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .info-label {
+        font-size: 7px;
+    }
+
+    .info-item strong {
+        font-size: 20px;
+    }
+
+    .workspace-tools {
+        width: 100%;
+    }
+
+    .workspace-tools button {
+        flex: 1;
+    }
+
+    .evidence-modal {
+        padding: 23px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   18. DYNAMIC EVIDENCE CARDS
+========================================= */
+
+.evidence-card,
+.investigation-note {
+    position: relative;
+    z-index: 2;
+
+    width: 260px;
+    padding: 17px;
+
+    margin: 0 0 22px;
+
+    display: inline-flex;
+    vertical-align: top;
+    flex-direction: column;
+    gap: 12px;
+
+    background: #1b222a;
+    border: 1px solid #39434e;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+
+    animation: cardAppear 0.3s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.evidence-card-header,
+.note-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.evidence-type-label,
+.note-card-header span {
+    color: #d05b61;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.delete-item-btn {
+    width: 27px;
+    height: 27px;
+
+    color: #a5adb5;
+    background: #10151a;
+
+    border: 1px solid #39434e;
+
+    font-size: 19px;
+
+    transition: 0.2s;
+}
+
+.delete-item-btn:hover {
+    color: #fff;
+    background: #a83b42;
+    border-color: #a83b42;
+}
+
+.evidence-card-image {
+    width: 100%;
+    height: 150px;
+
+    object-fit: cover;
+
+    background: #10151a;
+    border: 1px solid #39434e;
+}
+
+.evidence-card-title,
+.investigation-note h3 {
+    color: #e8e9e9;
+
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.evidence-card-description,
+.investigation-note p {
+    color: #a5adb5;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.evidence-card-date,
+.note-card-date {
+    padding-top: 10px;
+
+    color: #68737d;
+    border-top: 1px solid #39434e;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.investigation-note {
+    background: #29251e;
+    border-color: #75603e;
+}
+
+.investigation-note .note-card-header span {
+    color: #d5bd8e;
+}
+
+
+/* =========================================
+   DRAG & DROP - INVESTIGATION BOARD
+========================================= */
+
+#evidence-board {
+    position: relative;
+    min-height: 650px;
+    overflow: hidden;
+}
+
+.evidence-card,
+.investigation-note {
+    position: absolute;
+    width: 260px;
+    margin: 0;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 2;
+}
+
+.evidence-card:active,
+.investigation-note:active {
+    cursor: grabbing;
+    z-index: 20;
+}
+
+.evidence-card.dragging,
+.investigation-note.dragging {
+    z-index: 30;
+    opacity: 0.9;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.evidence-card-description,
+.investigation-note p {
+    user-select: text;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   CONNECTION LINES
+========================================= */
+
+.connection-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.connection-line {
+    stroke: #d05b61;
+    stroke-width: 2;
+    stroke-dasharray: 7 5;
+    opacity: 0.85;
+}
+
+.evidence-card,
+.investigation-note {
+    z-index: 2;
+}
+
+.evidence-card.selected-card,
+.investigation-note.selected-card {
+    border: 2px solid #d5bd8e;
+
+    box-shadow:
+        0 0 0 3px rgba(213, 189, 142, 0.12),
+        0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+#connect-btn.active {
+    background: #a83b42;
+    color: #fff;
+    border-color: #d05b61;
+}
+
+
+/* =========================================
+   INVESTIGATION BOARD CONNECTION SYSTEM
+========================================= */
+
+#evidence-board {
+    position: relative;
+    min-height: 650px;
+}
+
+.connection-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.connection-group {
+    pointer-events: none;
+}
+
+.connection-line {
+    stroke: #d05b61;
+    stroke-width: 2.5;
+    stroke-dasharray: 7 5;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.connection-hit-area {
+    stroke: transparent;
+    stroke-width: 18;
+    fill: none;
+    pointer-events: stroke;
+    cursor: pointer;
+}
+
+.connection-label {
+    fill: #d5bd8e;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: #10151a;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.evidence-card,
+.investigation-note {
+    position: absolute;
+    z-index: 2;
+    width: 260px;
+    margin: 0;
+    cursor: grab;
+    touch-action: none;
+}
+
+.evidence-card:active,
+.investigation-note:active {
+    cursor: grabbing;
+}
+
+.evidence-card.dragging,
+.investigation-note.dragging {
+    z-index: 30;
+    opacity: 0.92;
+}
+
+.evidence-card.selected-card,
+.investigation-note.selected-card {
+    border: 2px solid #d5bd8e;
+    box-shadow: 0 0 0 3px rgba(213, 189, 142, 0.15);
+}
+
+#connect-btn.active {
+    background: #a83b42;
+    color: #fff;
+    border-color: #d05b61;
+}

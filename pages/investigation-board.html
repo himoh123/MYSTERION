@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MYSTERION | Investigation Board</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/investigation-board.css">
+</head>
+
+<body class="investigation-page">
+
+    <!-- NAVIGATION -->
+    <header class="board-header">
+
+        <a href="../index.html" class="logo">MYSTERION</a>
+
+        <nav class="board-nav">
+            <a href="../index.html">HOME</a>
+            <a href="cases.html">CASE ARCHIVE</a>
+            <a href="puzzles.html">PUZZLE ROOM</a>
+            <a href="about.html">ABOUT</a>
+        </nav>
+
+        <span class="header-label">PRIVATE INVESTIGATION</span>
+
+    </header>
+
+
+    <main class="board-container">
+
+        <!-- INTRODUCTION -->
+        <section class="board-intro">
+
+            <div>
+                <p class="eyebrow">MYSTERION / INVESTIGATION TOOLS</p>
+
+                <h1>INVESTIGATION <span>BOARD</span></h1>
+
+                <p class="intro-description">
+                    Create your own investigations, collect evidence,
+                    connect clues, and record your discoveries.
+                </p>
+            </div>
+
+            <div class="board-status">
+                <span class="status-dot"></span>
+                PRIVATE INVESTIGATION ROOM
+            </div>
+
+        </section>
+
+
+        <!-- INVESTIGATION MANAGER -->
+        <section class="investigation-controls">
+
+            <div class="case-selection">
+
+                <label for="case-select">YOUR INVESTIGATIONS</label>
+
+                <select id="case-select">
+                    <option value="default-investigation">
+                        My First Investigation
+                    </option>
+                </select>
+
+            </div>
+
+            <div class="board-actions">
+
+                <button
+                    type="button"
+                    id="new-investigation-btn"
+                    class="action-btn primary-btn">
+                    + NEW INVESTIGATION
+                </button>
+
+                <button
+                    type="button"
+                    id="delete-investigation-btn"
+                    class="action-btn secondary-btn">
+                    DELETE INVESTIGATION
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CURRENT INVESTIGATION TITLE -->
+        <section class="current-investigation-heading">
+
+            <p class="eyebrow">CURRENT FILE</p>
+
+            <h2 id="current-investigation-name">
+                MY FIRST INVESTIGATION
+            </h2>
+
+        </section>
+
+
+        <!-- BOARD INFORMATION -->
+        <section class="board-information">
+
+            <div class="info-item">
+                <span class="info-label">EVIDENCE</span>
+                <strong id="evidence-count">0</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">NOTES</span>
+                <strong id="notes-count">0</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">CONNECTIONS</span>
+                <strong id="connections-count">0</strong>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN INVESTIGATION BOARD -->
+        <section class="investigation-workspace">
+
+            <div class="workspace-heading">
+
+                <div>
+                    <p class="eyebrow">THE EVIDENCE ROOM</p>
+                    <h2>YOUR INVESTIGATION</h2>
+                </div>
+
+                <div class="workspace-tools">
+
+                    <button type="button" id="connect-btn">
+                        CONNECT CLUES
+                    </button>
+
+                    <button type="button" id="clear-selection-btn">
+                        CLEAR SELECTION
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="evidence-board" id="evidence-board">
+
+                <div class="board-empty-state" id="board-empty-state">
+
+                    <div class="empty-icon">+</div>
+
+                    <h3>THE BOARD IS EMPTY</h3>
+
+                    <p>
+                        Start your investigation by adding your first
+                        piece of evidence or creating an investigator note.
+                    </p>
+
+                    <button type="button" id="empty-add-btn">
+                        ADD FIRST EVIDENCE
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADD EVIDENCE MODAL -->
+        <div class="modal-overlay" id="evidence-modal" hidden>
+
+            <div class="evidence-modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <p class="eyebrow">INVESTIGATION TOOLS</p>
+                        <h2>ADD NEW EVIDENCE</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close-modal"
+                        id="close-evidence-modal">
+                        &times;
+                    </button>
+
+                </div>
+
+
+                <form id="evidence-form">
+
+                    <div class="form-group">
+
+                        <label for="evidence-title">
+                            EVIDENCE TITLE
+                        </label>
+
+                        <input
+                            type="text"
+                            id="evidence-title"
+                            placeholder="e.g. Mysterious Letter"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="evidence-type">
+                            EVIDENCE TYPE
+                        </label>
+
+                        <select id="evidence-type" required>
+
+                            <option value="">Select evidence type</option>
+                            <option value="photograph">Photograph</option>
+                            <option value="document">Document</option>
+                            <option value="object">Physical Object</option>
+                            <option value="location">Location</option>
+                            <option value="other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="evidence-description">
+                            DESCRIPTION
+                        </label>
+
+                        <textarea
+                            id="evidence-description"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Describe what you discovered...">
+                        </textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="evidence-image">
+                            UPLOAD IMAGE
+                        </label>
+
+                        <input
+                            type="file"
+                            id="evidence-image"
+                            accept="image/*"
+                        >
+
+                        <div class="image-preview" id="image-preview">
+                            <span>IMAGE PREVIEW</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancel-evidence-btn"
+                            class="action-btn secondary-btn">
+                            CANCEL
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="action-btn primary-btn">
+                            ADD TO BOARD
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD NOTE MODAL -->
+        <div class="modal-overlay" id="note-modal" hidden>
+
+            <div class="evidence-modal note-modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <p class="eyebrow">INVESTIGATION NOTES</p>
+                        <h2>NEW INVESTIGATOR NOTE</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close-modal"
+                        id="close-note-modal">
+                        &times;
+                    </button>
+
+                </div>
+
+
+                <form id="note-form">
+
+                    <div class="form-group">
+
+                        <label for="note-title">NOTE TITLE</label>
+
+                        <input
+                            type="text"
+                            id="note-title"
+                            placeholder="e.g. Important Observation"
+                            maxlength="100"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="note-content">YOUR NOTES</label>
+
+                        <textarea
+                            id="note-content"
+                            rows="5"
+                            maxlength="2000"
+                            placeholder="Write your thoughts and observations..."
+                            required>
+                        </textarea>
+
+                    </div>
+
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancel-note-btn"
+                            class="action-btn secondary-btn">
+                            CANCEL
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="action-btn primary-btn">
+                            SAVE NOTE
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/investigation-board.js"></script>
+
+</body>
+</html>

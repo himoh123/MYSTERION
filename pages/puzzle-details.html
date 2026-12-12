@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MYSTERION | Challenge File</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/puzzle-details.css">
+</head>
+
+<body class="puzzle-details-page">
+
+    <!-- HEADER -->
+    <header class="details-header">
+
+        <a href="../index.html" class="details-logo">
+            MYSTERION
+            <span>THE UNKNOWN AWAITS</span>
+        </a>
+
+        <nav class="details-nav">
+            <a href="../index.html">Home</a>
+            <a href="cases.html">Case Archive</a>
+            <a href="puzzles.html" class="active">Puzzle Room</a>
+        </nav>
+
+        <a href="login.html" class="details-profile">
+            <span>◈</span>
+            Investigator
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- BREADCRUMB -->
+        <div class="details-breadcrumb">
+            <a href="puzzles.html">PUZZLE ROOM</a>
+            <span>/</span>
+            <span>CHALLENGE FILE</span>
+        </div>
+
+
+        <!-- PUZZLE HERO -->
+        <section class="challenge-hero">
+
+            <!-- DYNAMIC HERO IMAGE -->
+            <img
+                src=""
+                alt="Puzzle investigation scene"
+                class="challenge-hero-image"
+                id="puzzle-hero-image"
+            >
+
+            <div class="challenge-hero-overlay"></div>
+
+            <div class="challenge-background-number" id="puzzle-number">
+                001
+            </div>
+
+            <div class="challenge-hero-content">
+
+                <div class="challenge-status">
+                    <span class="status-dot"></span>
+                    CLASSIFIED CHALLENGE FILE
+                </div>
+
+                <span class="challenge-category" id="puzzle-category">
+                    CRYPTOGRAPHY
+                </span>
+
+                <h1 id="puzzle-title">
+                    THE SILENT LETTER
+                </h1>
+
+                <p id="puzzle-subtitle">
+                    Every message hides something.
+                    Every symbol has a purpose.
+                </p>
+
+                <div class="challenge-meta">
+
+                    <span id="puzzle-difficulty">
+                        EASY
+                    </span>
+
+                    <span id="puzzle-xp">
+                        100 XP
+                    </span>
+
+                    <span id="puzzle-estimated-time">
+                        5–10 MIN
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="challenge-hero-side">
+                <span>OBSERVE</span>
+                <span>ANALYZE</span>
+                <span>DECODE</span>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CHALLENGE AREA -->
+        <section class="challenge-container">
+
+            <div class="challenge-main">
+
+
+                <!-- MISSION BRIEF -->
+                <section class="challenge-section mission-section">
+
+                    <div class="section-heading">
+
+                        <span class="section-number">01</span>
+
+                        <div>
+                            <span class="section-kicker">MISSION BRIEFING</span>
+                            <h2>THE STORY</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="mission-content">
+
+                        <p id="puzzle-story">
+                            An unknown letter has been discovered
+                            inside the MYSTERION archive.
+
+                            The message appears ordinary at first,
+                            but something about its structure
+                            suggests that a hidden message exists.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EVIDENCE -->
+                <section class="challenge-section evidence-section">
+
+                    <div class="section-heading">
+
+                        <span class="section-number">02</span>
+
+                        <div>
+                            <span class="section-kicker">AVAILABLE MATERIAL</span>
+                            <h2>THE EVIDENCE</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="evidence-container" id="evidence-container">
+
+                        <div class="evidence-card">
+
+                            <div class="evidence-label">
+                                EVIDENCE 001
+                            </div>
+
+                            <div class="evidence-content" id="evidence-content">
+                                The evidence for this challenge
+                                will appear here.
+                            </div>
+
+                            <!-- DYNAMIC EVIDENCE IMAGES -->
+                            <div
+                                class="evidence-image-grid"
+                                id="evidence-image-grid">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- OBJECTIVE -->
+                <section class="challenge-section objective-section">
+
+                    <div class="section-heading">
+
+                        <span class="section-number">03</span>
+
+                        <div>
+                            <span class="section-kicker">YOUR OBJECTIVE</span>
+                            <h2>SOLVE THE MYSTERY</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="objective-box">
+
+                        <p id="puzzle-question">
+                            What is the hidden message?
+                        </p>
+
+                    </div>
+
+                    <form class="answer-form" id="answer-form">
+
+                        <label for="puzzle-answer">
+                            ENTER YOUR ANSWER
+                        </label>
+
+                        <input
+                            type="text"
+                            id="puzzle-answer"
+                            name="answer"
+                            placeholder="Type your answer here..."
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button type="submit" class="submit-answer">
+                            SUBMIT ANSWER
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                    <div
+                        class="answer-feedback"
+                        id="answer-feedback"
+                        aria-live="polite">
+                    </div>
+
+                </section>
+
+
+                <!-- HINTS -->
+                <section class="challenge-section hint-section">
+
+                    <div class="section-heading">
+
+                        <span class="section-number">04</span>
+
+                        <div>
+                            <span class="section-kicker">INVESTIGATION ASSISTANCE</span>
+                            <h2>NEED A HINT?</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="hint-box">
+
+                        <div>
+                            <h3>REQUEST A CLUE</h3>
+
+                            <p>
+                                Hints can help you move forward,
+                                but using them may reduce your final XP.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="hint-button"
+                            class="hint-button">
+                            REVEAL HINT
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="hint-content"
+                        id="hint-content"
+                        hidden>
+                    </div>
+
+                </section>
+
+
+                <!-- COMPLETION -->
+                <section
+                    class="completion-message"
+                    id="completion-message"
+                    hidden>
+
+                    <span class="completion-symbol">✦</span>
+
+                    <span class="section-kicker">
+                        INVESTIGATION COMPLETE
+                    </span>
+
+                    <h2>CASE <span>SOLVED.</span></h2>
+
+                    <p>
+                        You have successfully completed this challenge.
+                    </p>
+
+                    <div class="earned-xp">
+                        <span>XP EARNED</span>
+                        <strong id="earned-xp">+100 XP</strong>
+                    </div>
+
+                    <a href="puzzles.html" class="return-library">
+                        RETURN TO PUZZLE ROOM →
+                    </a>
+
+                </section>
+
+
+            </div>
+
+
+            <!-- SIDE PANEL -->
+            <aside class="challenge-sidebar">
+
+                <div class="sidebar-panel">
+
+                    <span class="section-kicker">
+                        INVESTIGATOR NOTES
+                    </span>
+
+                    <h3>MISSION DATA</h3>
+
+                    <div class="mission-data">
+
+                        <div>
+                            <span>FILE NUMBER</span>
+                            <strong id="sidebar-file-number">001</strong>
+                        </div>
+
+                        <div>
+                            <span>CATEGORY</span>
+                            <strong id="sidebar-category">Cryptography</strong>
+                        </div>
+
+                        <div>
+                            <span>DIFFICULTY</span>
+                            <strong id="sidebar-difficulty">Easy</strong>
+                        </div>
+
+                        <div>
+                            <span>REWARD</span>
+                            <strong id="sidebar-xp">100 XP</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sidebar-panel progress-sidebar">
+
+                    <span class="section-kicker">
+                        CURRENT SESSION
+                    </span>
+
+                    <h3>YOUR PROGRESS</h3>
+
+                    <div class="session-progress">
+
+                        <div class="session-progress-track">
+                            <div
+                                class="session-progress-fill"
+                                id="session-progress-fill">
+                            </div>
+                        </div>
+
+                        <span id="session-progress-text">
+                            0% COMPLETED
+                        </span>
+
+                    </div>
+
+                    <div class="hint-counter">
+                        <span>HINTS USED</span>
+                        <strong id="hints-used">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="sidebar-warning">
+
+                    <span>◈</span>
+
+                    <p>
+                        Every detail matters.
+                        Examine the evidence carefully
+                        before submitting your answer.
+                    </p>
+
+                </div>
+
+                <a href="puzzles.html" class="back-link">
+                    ← BACK TO CHALLENGES
+                </a>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="details-footer">
+
+        <a href="../index.html" class="footer-logo">
+            MYSTERION
+        </a>
+
+        <p>THE PUZZLE ROOM / INVESTIGATION DIVISION</p>
+
+        <span>© 2026 MYSTERION</span>
+
+    </footer>
+    <!-- PUZZLE DATABASE -->
+<script src="../js/puzzles-data.js"></script>
+
+<!-- PUZZLE ENGINE -->
+<script src="../js/puzzle-engine.js"></script>
+
+</body>
+</html>
